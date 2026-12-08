@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Document</title>
+    <link rel="icon" href="data:,">
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/projapayuri/aframe-vr-kit@v0.4.0/vr-kit.js"></script>
+    <script>
+      // カメラの方向を向くコンポーネントを登録（AI使用）
+      AFRAME.registerComponent('look-at-camera', {
+        tick: function () {
+          const camera = this.el.sceneEl.camera;
+          if (camera) {
+            // カメラのワールド座標を取得してその方向を向く
+            const targetPos = new THREE.Vector3();
+            camera.getWorldPosition(targetPos);
+            this.el.object3D.lookAt(targetPos);
+          }
+        }
+      });
+    </script>
+    <style>
+        #hud {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            z-index: 999;
+        }
+
+        select {
+            font-size: 18px;
+            padding: 4px 8px;
+            width: 200px;
+        }
+        
+        p {
+            color: white;
+        }
+
+        footer {
+            position: fixed;
+            top: 550px;
+            left: 10px;
+            z-index: 999;
+        }
+    </style>
+</head>
+
+<body>
+    <footer>
+        <p>fps/tps map by theking1322 [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/Ga47MW6Mgr)</p>
+    </footer>
+
+    <a-scene>
+        <a-sky color="lightblue"></a-sky>
+        <!-- <a-plane rotation="-90 0 0" width="30" height="30" color="darkseagreen"></a-plane> -->
+        <a-entity
+            id="map"
+            gltf-model="../assets/models/map.glb"
+            position="0 0 0"
+            scale="0.5 0.5 0.5"
+            walkable
+        ></a-entity>
+
+        <a-entity id="avatar" gltf-model="../assets/models/robot.glb" position="0 0 -3" scale="0.3 0.3 0.3" avatar="
+            view:third;
+            avatarDirection:180;
+            walk: Robot_Walking;
+            idle: Robot_Wave;
+            cameraFollow:false;
+            moveSpeed: 1;
+            ">
+        </a-entity>
+
+        <a-entity
+            id="chest1"
+            gltf-model="../assets/models/chest.glb"
+            scale="0.5 0.5 0.5"
+            position="0 0 -8"
+            ground="#map"
+            solid
+        ></a-entity>
+        <a-text
+            id="text1"
+            value="1"
+            position="0 2 -8"
+            align="center"
+            scale="2 2"
+            visible="false"
+            look-at-camera
+        ></a-text>
+        <a-entity
+            id="chest2"
+            gltf-model="../assets/models/chest.glb"
+            scale="0.5 0.5 0.5"
+            position="0 0 8"
+            rotation="0 180 0"
+            ground="#map"
+            solid
+        ></a-entity>
+        <a-text
+            id="text2"
+            value="2"
+            position="0 2 8"
+            align="center"
+            scale="2 2"
+            visible="false"
+            look-at-camera
+        ></a-text>
+        <a-entity
+            id="chest3"
+            gltf-model="../assets/models/chest.glb"
+            scale="0.5 0.5 0.5"
+            position="-8 0 -22"
+            ground="#map"
+            solid
+        ></a-entity>
+        <a-text
+            id="text3"
+            value="3"
+            position="-8 2 -22"
+            align="center"
+            scale="2 2"
+            visible="false"
+            look-at-camera
+        ></a-text>
+        <a-entity
+            id="chest4"
+            gltf-model="../assets/models/chest.glb"
+            scale="0.5 0.5 0.5"
+            position="8 0 -22"
+            ground="#map"
+            solid
+        ></a-entity>
+        <a-text
+            id="text4"
+            value="4"
+            position="8 2 -22"
+            align="center"
+            scale="2 2"
+            visible="false"
+            look-at-camera
+        ></a-text>
+        <a-entity
+            id="chest5"
+            gltf-model="../assets/models/chest.glb"
+            scale="0.5 0.5 0.5"
+            position="-8 0 22"
+            rotation="0 180 0"
+            ground="#map"
+            solid
+        ></a-entity>
+        <a-text
+            id="text5"
+            value="5"
+            position="-8 2 22"
+            align="center"
+            scale="2 2"
+            visible="false"
+            look-at-camera
+        ></a-text>
+        <a-entity
+            id="chest6"
+            gltf-model="../assets/models/chest.glb"
+            scale="0.5 0.5 0.5"
+            position="8 0 22"
+            rotation="0 180 0"
+            ground="#map"
+            solid
+        ></a-entity>
+        <a-text
+            id="text6"
+            value="6"
+            position="8 2 22"
+            align="center"
+            scale="2 2"
+            visible="false"
+            look-at-camera
+        ></a-text>
+        <a-entity
+            id="chest7"
+            gltf-model="../assets/models/chest.glb"
+            scale="0.5 0.5 0.5"
+            position="-6 0 0"
+            rotation="0 90 0"
+            ground="#map"
+            solid
+        ></a-entity>
+        <a-text
+            id="text7"
+            value="7"
+            position="-6 2 0"
+            align="center"
+            scale="2 2"
+            visible="false"
+            look-at-camera
+        ></a-text>
+        <a-entity
+            id="chest8"
+            gltf-model="../assets/models/chest.glb"
+            scale="0.5 0.5 0.5"
+            position="6 0 0"
+            rotation="0 -90 0"
+            ground="#map"
+            solid
+        ></a-entity>
+        <a-text
+            id="text8"
+            value="8"
+            position="6 2 0"
+            align="center"
+            scale="2 2"
+            visible="false"
+            look-at-camera
+        ></a-text>
+    </a-scene>
+
+    <script>
+        const avatar = document.getElementById("avatar");
+
+        const chest1 = document.getElementById("chest1");
+        const chest2 = document.getElementById("chest2");
+        const chest3 = document.getElementById("chest3");
+        const chest4 = document.getElementById("chest4");
+        const chest5 = document.getElementById("chest5");
+        const chest6 = document.getElementById("chest6");
+        const chest7 = document.getElementById("chest7");
+        const chest8 = document.getElementById("chest8");
+
+        const text1 = document.getElementById("text1");
+        const text2 = document.getElementById("text2");
+        const text3 = document.getElementById("text3");
+        const text4 = document.getElementById("text4");
+        const text5 = document.getElementById("text5");
+        const text6 = document.getElementById("text6");
+        const text7 = document.getElementById("text7");
+        const text8 = document.getElementById("text8");
+
+        const countText = document.getElementById("countText");
+        const resultText = document.getElementById("resultText");
+
+        const getBoxSE = new Audio("../assets/audio/getBox.mp3");
+        const wrongChestSE = new Audio("../assets/audio/wrongChest.mp3");
+        const chestSound = new Audio("../assets/audio/chestSound.mp3");
+        const clearSE = new Audio("../assets/audio/clear.mp3");
+
+        
+        // AI使用
+        function shuffleOrder(array) {
+            const result = [...array]; // 元の配列をコピー
+            for (let i = result.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [result[i], result[j]] = [result[j], result[i]]; // 要素を入れ替え
+            }
+
+            return result;
+        }
+        // ここまでAI
+
+        let opened = [false, false, false, false, false, false, false, false];
+        const order = [1, 2, 3, 4, 5, 6, 7, 8];
+        let Shuffled = shuffleOrder(order);
+        let count = 0;
+        let touching = false;
+
+        function checkChest() {
+            let check = false;
+            if (!opened[0] && isNear(avatar, chest1, 1)) {
+                if (!touching) {
+                    touching = true;
+                    check = checkOrder(1);
+                    if (check) {
+                        opened[0] = true;
+                        chest1.addEventListener('vr-animation-finished', () => {
+                            getBoxSE.play();
+                            text1.setAttribute("value", `${count}`);
+                            text1.setAttribute("visible", "true");
+                            if (count === 8) {
+                                clearSE.play();
+                            }
+                        });
+                        chest1.setAttribute("avatar-motion", {
+                            clip: "Chest_Open",
+                            loop: "once",
+                            clampWhenFinished: true
+                        });
+                        chestSound.play();
+                    }
+                }
+            }else if (!opened[1] && isNear(avatar, chest2, 1)) {
+                if (!touching) {
+                    touching = true;
+                    check = checkOrder(2);
+                    if (check) {
+                        opened[1] = true;
+                        chest2.addEventListener('vr-animation-finished', () => {
+                            getBoxSE.play();
+                            text2.setAttribute("value", `${count}`);
+                            text2.setAttribute("visible", "true");
+                            if (count === 8) {
+                                clearSE.play();
+                            }
+                        });
+                        chest2.setAttribute("avatar-motion", {
+                            clip: "Chest_Open",
+                            loop: "once",
+                            clampWhenFinished: true
+                        });
+                        chestSound.play();
+                    }
+                }
+            }else if (!opened[2] && isNear(avatar, chest3, 1)) {
+                if (!touching) {
+                    touching = true;
+                    check = checkOrder(3);
+                    if (check) {
+                        opened[2] = true;
+                        chest3.addEventListener('vr-animation-finished', () => {
+                            getBoxSE.play();
+                            text3.setAttribute("value", `${count}`);
+                            text3.setAttribute("visible", "true");
+                            if (count === 8) {
+                                clearSE.play();
+                            }
+                        });
+                        chest3.setAttribute("avatar-motion", {
+                            clip: "Chest_Open",
+                            loop: "once",
+                            clampWhenFinished: true
+                        });
+                        chestSound.play();
+                    }
+                }
+            }else if (!opened[3] && isNear(avatar, chest4, 1)) {
+                if (!touching) {
+                    touching = true;
+                    check = checkOrder(4);
+                    if (check) {
+                        opened[3] = true;
+                        chest4.addEventListener('vr-animation-finished', () => {
+                            getBoxSE.play();
+                            text4.setAttribute("value", `${count}`);
+                            text4.setAttribute("visible", "true");
+                            if (count === 8) {
+                                clearSE.play();
+                            }
+                        });
+                        chest4.setAttribute("avatar-motion", {
+                            clip: "Chest_Open",
+                            loop: "once",
+                            clampWhenFinished: true
+                        });
+                        chestSound.play();
+                    }
+                }
+            }else if (!opened[4] && isNear(avatar, chest5, 1)) {
+                if (!touching) {
+                    touching = true;
+                    check = checkOrder(5);
+                    if (check) {
+                        opened[4] = true;
+                        chest5.addEventListener('vr-animation-finished', () => {
+                            getBoxSE.play();
+                            text5.setAttribute("value", `${count}`);
+                            text5.setAttribute("visible", "true");
+                            if (count === 8) {
+                                clearSE.play();
+                            }
+                        });
+                        chest5.setAttribute("avatar-motion", {
+                            clip: "Chest_Open",
+                            loop: "once",
+                            clampWhenFinished: true
+                        });
+                        chestSound.play();
+                    }
+                }
+            }else if (!opened[5] && isNear(avatar, chest6, 1)) {
+                if (!touching) {
+                    touching = true;
+                    check = checkOrder(6);
+                    if (check) {
+                        opened[5] = true;
+                        chest6.addEventListener('vr-animation-finished', () => {
+                            getBoxSE.play();
+                            text6.setAttribute("value", `${count}`);
+                            text6.setAttribute("visible", "true");
+                            if (count === 8) {
+                                clearSE.play();
+                            }
+                        });
+                        chest6.setAttribute("avatar-motion", {
+                            clip: "Chest_Open",
+                            loop: "once",
+                            clampWhenFinished: true
+                        });
+                        chestSound.play();
+                    }
+                }
+            }else if (!opened[6] && isNear(avatar, chest7, 1)) {
+                if (!touching) {
+                    touching = true;
+                    check = checkOrder(7);
+                    if (check) {
+                        opened[6] = true;
+                        chest7.addEventListener('vr-animation-finished', () => {
+                            getBoxSE.play();
+                            text7.setAttribute("value", `${count}`);
+                            text7.setAttribute("visible", "true");
+                            if (count === 8) {
+                                clearSE.play();
+                            }
+                        });
+                        chest7.setAttribute("avatar-motion", {
+                            clip: "Chest_Open",
+                            loop: "once",
+                            clampWhenFinished: true
+                        });
+                        chestSound.play();
+                    }
+                }
+            }else if (!opened[7] && isNear(avatar, chest8, 1)) {
+                if (!touching) {
+                    touching = true;
+                    check = checkOrder(8);
+                    if (check) {
+                        opened[7] = true;
+                        chest8.addEventListener('vr-animation-finished', () => {
+                            getBoxSE.play();
+                            text8.setAttribute("value", `${count}`);
+                            text8.setAttribute("visible", "true");
+                            if (count === 8) {
+                                clearSE.play();
+                            }
+                        });
+                        chest8.setAttribute("avatar-motion", {
+                            clip: "Chest_Open",
+                            loop: "once",
+                            clampWhenFinished: true
+                        });
+                        chestSound.play();
+                    }
+                }
+            } else {
+                touching = false;
+            }
+        }
+        function checkOrder(num) {
+            if (num === Shuffled[count]) {
+                count++;
+                return true;
+            } else {
+                wrongChestSE.play()
+                return false;
+            }
+        }
+
+        setInterval(checkChest, 100)
+    </script>
+</body>
+
+
+</html>
